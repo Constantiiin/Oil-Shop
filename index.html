@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Home</title>
+    <!-- 77 -->
+      <script type="module" src="booking.js" defer></script>
+    <script type="module" src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="main-header">
+      <nav class="container main-nav">
+        <a class="nav-link active" href="/index.html">Home</a>
+        <a class="nav-link" href="/store.html">Store</a>
+        <a class="nav-link" href="/team.html">Team</a>
+      </nav>
+    </header>
+    <section class="home-section">
+      <div class="container">
+       <div class="home-intro">
+          <div class="home-heading">
+            <h1 class="home-title">Special Offers</h1>
+            <p class="home-offer">
+              Get 10% off when you have your oil changed with us
+            </p>
+            <div class="scroll-down">
+              <a class="btn-primary" href="#booking">Book Now</a>
+              <img src="/images/arrow-down.svg" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <p class="home-text">
+            We stock premium engine oils from the brands mechanics trust:
+            Castrol, Mobil 1, Shell, Motul and more. Whether you drive a BMW, a
+            Mercedes or a family hatchback, you'll find the right oil for your
+            engine here, at fair UK prices.
+          </p>
+        </div>
+        <div class="gallery">
+          <img
+            alt="gallery"
+            class="gallery-img"
+            src="/images/BMW-Motul.jpg"
+          />
+          <img
+            alt="gallery"
+            class="gallery-img"
+             src="/images/Oil-Checkk.jpg"
+          />
+          <img
+            alt="gallery"
+            class="gallery-img wide"
+            src="/images/Castrol-Barrel.jpg"
+           
+          />
+          <img
+            alt="gallery"
+            class="gallery-img wide"
+            src="/images/Mercedes-engine-filling.jpg"
+          />
+          <img
+            alt="gallery"
+            class="gallery-img"
+            src="/images/shel-castrol-magnatec.jpg"
+          />
+          <img
+            alt="gallery"
+            class="gallery-img"
+            src="/images/Castrol-Ford.jpg"
+          />
+        </div>
+      </div>
+    </section>
+    <section class="services-section">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-gallery">
+          <figure>
+            <img src="/images/services/advice.jpg" alt="Oil advice" />
+            <figcaption>
+              <strong>Oil Advice</strong>
+              Tell us your make and model and we'll find the right oil for your
+              engine
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="/images/services/engine-carbon.jpg" alt="Oil change" />
+             <figcaption>
+              <strong>Oil Change</strong>
+              Fresh oil and a new filter, matched to your manufacturer's
+              approval
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="/images/services/carbon.jpg" alt="Engine carbon cleaning" />
+             <figcaption>
+              <strong>Engine Carbon Cleaning</strong>
+              We remove carbon build-up before your oil change for a cleaner
+              engine
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="/images/services/sale.jpg" alt="Oil sales" />
+            <figcaption>
+              <strong>Oil Sales</strong>
+              Premium oils from Castrol, Mobil, Shell, Motul and more
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+      <section class="booking-section" id="booking" data-booking>
+      <div class="container">
+        <h2>Book Your Oil Change</h2>
+        <p class="booking-hours" data-opening-hours></p>
+         <form class="find-booking" data-find-booking>
+          <p class="find-booking-text">
+            Already booked? Enter your email to see your booking.
+          </p>
+          <div class="find-booking-row">
+            <input type="email" name="email" placeholder="Email" required />
+            <button type="submit" class="btn-primary">Find booking</button>
+          </div>
+          <p class="find-booking-message" data-find-message></p>
+        </form>
+        <div class="service-options" data-service-options></div>
+
+        <div class="booking-panel hidden" data-booking-panel>
+          <div class="calendar">
+            <div class="calendar-header">
+              <button type="button" class="calendar-today" data-today>
+                Today
+              </button>
+              <button
+                type="button"
+                class="calendar-arrow"
+                data-prev
+                aria-label="Previous month"
+              >
+                &lsaquo;
+              </button>
+              <button
+                type="button"
+                class="calendar-arrow"
+                data-next
+                aria-label="Next month"
+              >
+                &rsaquo;
+              </button>
+              <h3 class="calendar-title" data-month-title></h3>
+            </div>
+            <div class="calendar-days" data-calendar-days></div>
+          </div>
+
+          <div class="booking-side">
+            <div class="booking-side-title" data-side-title></div>
+            <div class="booking-side-price" data-side-price></div>
+            <div data-slots></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <span class="footer-brand">Constantin's Oils</span>
+        <nav class="footer-nav">
+          <a class="footer-link" href="/index.html">Home</a>
+          <a class="footer-link" href="/store.html">Store</a>
+          <a class="footer-link" href="/team.html">Team</a>
+        </nav>
+          <p class="copyright">© 2026 Constantin's Oils · Portfolio project</p>
+      </div>
+    </footer>
+    <!-- 76 -->
+    <section data-cart class="invisible">
+      <!-- 31 -->
+      <!-- 61 invisible la wrapper -->
+      <div data-cart-items-wrapper class="cart-items-wrapper invisible">
+        <div class="cart-panel">
+          <!-- 45 data-cart-items -->
+          <div data-cart-items class="cart-items"></div>
+          <div class="cart-total-row">
+            <span class="cart-total-label">Total</span>
+            <!-- 52 data-cart-total -->
+            <span data-cart-total></span>
+          </div>
+        </div>
+      </div>
+      <!-- 30 -->
+      <button data-cart-button class="cart-button btn-primary">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+          />
+        </svg>
+        <!-- 49 data-cart-quantity -->
+        <div data-cart-quantity class="cart-badge">2</div>
+      </button>
+    </section>
+
+   
+
+     <template id="cart-item-template">
+      <div data-item class="cart-item">
+        <div class="cart-item-image-wrapper">
+          <img data-image alt="product" class="cart-item-image" />
+          <button data-remove-from-cart-button class="cart-item-remove">
+            &times;
+          </button>
+        </div>
+        <div class="cart-item-details">
+          <span data-name class="cart-item-name"></span>
+        </div>
+        <div class="cart-item-controls">
+          <button
+            type="button"
+            class="qty-button"
+            data-decrease-button
+            aria-label="Decrease quantity"
+          >
+            &minus;
+          </button>
+          <span data-quantity class="cart-item-quantity"></span>
+          <button
+            type="button"
+            class="qty-button"
+            data-increase-button
+            aria-label="Increase quantity"
+          >
+            +
+          </button>
+          <div data-price class="cart-item-price"></div>
+        </div>
+      </div>
+    </template>
+
+      <template id="service-option-template">
+      <div class="service-option">
+        <div class="service-option-name">
+          <span class="service-dot" data-dot></span>
+          <span data-name></span>
+        </div>
+        <div class="service-option-duration" data-duration></div>
+        <ul class="service-option-list" data-includes></ul>
+        <div class="service-option-footer">
+          <div>
+            <div class="service-option-price" data-price></div>
+            <div class="service-option-deposit" data-deposit></div>
+          </div>
+          <button type="button" class="btn-primary" data-book-button>
+            Book now
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <template id="booking-form-template">
+      <form class="booking-form">
+        <label class="booking-field">
+          Name
+          <input name="name" required />
+        </label>
+        <label class="booking-field">
+          Email
+          <input name="email" type="email" required />
+        </label>
+        <label class="booking-field">
+          Phone
+          <input name="phone" type="tel" required />
+        </label>
+        <label class="booking-field">
+          Registration
+          <input name="registration" required />
+        </label>
+        <label class="booking-consent">
+          <input name="marketingConsent" type="checkbox" />
+          Send me offers from Constantin's Oils
+        </label>
+        <button type="submit" class="btn-primary booking-submit">
+          Book Now
+        </button>
+      </form>
+    </template>
+      <template id="payment-template">
+      <form class="payment-form">
+        <p class="booking-muted">
+          Demo mode – use card 4242 4242 4242 4242, any future date, any CVC.
+        </p>
+        <p class="booking-error" data-payment-error></p>
+        <div data-payment-element></div>
+        <button type="submit" class="btn-primary booking-submit" data-pay-button>
+          Pay
+        </button>
+        <button type="button" class="payment-cancel" data-cancel-payment>
+          Cancel
+        </button>
+      </form>
+    </template>
+  </body>
+</html>

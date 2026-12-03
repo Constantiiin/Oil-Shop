@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Store</title>
+    <script type="module" src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="main-header">
+      <nav class="container main-nav">
+        <a class="nav-link" href="/index.html">Home</a>
+        <a class="nav-link active" href="/store.html">Store</a>
+        <a class="nav-link" href="/team.html">Team</a>
+      </nav>
+    </header>
+     <div class="store-header">
+          <h1 class="store-title">Engine Oils</h1>
+          <p class="store-subtitle">
+            Manufacturer-approved oils from Castrol, BMW, Mercedes-Benz, Elf,
+            Shell and Liqui Moly. Filter by brand, viscosity or size to find
+            the right one for your engine.
+          </p>
+        </div>
+
+     <section class="store-section">
+      <div class="container">
+        <form class="store-filters" data-store-filters>
+          <label class="filter-field">
+            Search
+            <input type="search" name="search" placeholder="e.g. Edge, Helix" />
+          </label>
+          <label class="filter-field">
+            Brand
+            <select name="brand">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            Viscosity
+            <select name="viscosity">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            Size
+            <select name="size">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            Max price (£)
+            <input type="number" name="maxPrice" min="0" step="1" />
+          </label>
+          <button type="reset" class="filter-reset">Reset</button>
+        </form>
+
+        <p class="store-count" data-store-count></p>
+        <div data-store-container class="store-grid"></div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <span class="footer-brand">Constantin's Oils</span>
+        <nav class="footer-nav">
+          <a class="footer-link" href="/index.html">Home</a>
+          <a class="footer-link" href="/store.html">Store</a>
+          <a class="footer-link" href="/team.html">Team</a>
+        </nav>
+        <p class="copyright">© 2026 Constantin's Oils · Portfolio project</p>
+      </div>
+    </footer>
+
+    <section data-cart class="invisible">
+      <div data-cart-items-wrapper class="cart-items-wrapper invisible">
+        <div class="cart-panel">
+          <div data-cart-items class="cart-items"></div>
+          <div class="cart-total-row">
+            <span class="cart-total-label">Total</span>
+            <span data-cart-total></span>
+          </div>
+        </div>
+      </div>
+      <button data-cart-button class="cart-button btn-primary">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+          />
+        </svg>
+        <div data-cart-quantity class="cart-badge"></div>
+      </button>
+    </section>
+
+      <template id="cart-item-template">
+      <div data-item class="cart-item">
+        <div class="cart-item-image-wrapper">
+          <img data-image alt="product" class="cart-item-image" />
+          <button data-remove-from-cart-button class="cart-item-remove">
+            &times;
+          </button>
+        </div>
+        <div class="cart-item-details">
+          <span data-name class="cart-item-name"></span>
+        </div>
+        <div class="cart-item-controls">
+          <button
+            type="button"
+            class="qty-button"
+            data-decrease-button
+            aria-label="Decrease quantity"
+          >
+            &minus;
+          </button>
+          <span data-quantity class="cart-item-quantity"></span>
+          <button
+            type="button"
+            class="qty-button"
+            data-increase-button
+            aria-label="Increase quantity"
+          >
+            +
+          </button>
+          <div data-price class="cart-item-price"></div>
+        </div>
+      </div>
+    </template>
+
+    <template id="store-item-template">
+      <div data-store-item class="store-item">
+        <img data-image alt="product" class="store-item-image" />
+        <div class="store-item-footer">
+          <div>
+            <h3 data-category class="store-item-category"></h3>
+            <h2 data-name class="store-item-name"></h2>
+            <p data-price class="store-item-price"></p>
+          </div>
+          <button data-add-to-cart-button class="btn-primary">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

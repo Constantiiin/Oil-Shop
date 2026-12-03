@@ -1,0 +1,27 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id               String   @id @default(uuid())
+  serviceId        String
+  customerName     String
+  email            String
+  phone            String
+  registration     String
+  startsAt         DateTime
+  endsAt           DateTime
+  totalPrice       Int
+  deposit          Int      @default(0)
+  marketingConsent Boolean  @default(false)
+  status           String   @default("pending")
+  createdAt        DateTime @default(now())
+
+  @@index([startsAt])
+}

@@ -1,0 +1,20 @@
+node_modules
+dist
+.env
+
+DATABASE_URL="postgresql://neondb_owner:npg_5ugIMTZXnWC8@ep-autumn-surf-bjb4er1a.c-3.eu-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+PORT=3000
+CLIENT_URL="http://localhost:5173"
+NODE_ENV="development"
+
+# Add real values
+SESSION_SECRET="0918577519fb7bc47a6bb0569e37"
+STRIPE_SECRET_KEY="sk_test_51HTd95oIRs4RPxnKHHo7cymTXoCmEp00fnytQYES"
+STRIPE_ORDER_COMPLETE_WEBHOOK_SECRET="wOoAy5k393OpM3SzpHC"
+
+# We have to install - npm install --save @stripe/react-stripe-js @stripe/stripe-js - in client7=
+
+BREVO_API_KEY=1ddfbf-T8t845ejgHyt8bHt
+BREVO_SENDER_EMAIL=costykosss@gmail.com
+BOOKINGS_NOTIFY_EMAIL=costykosss@gmail.com
+/src/generated/prisma

@@ -1,0 +1,19 @@
+{
+  "name": "oil-shop",
+  "version": "1.0.0",
+  "description": "Online shop for engine oils and car fluids",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@stripe/stripe-js": "^10.5.0",
+    "date-fns": "^4.4.0"
+  }
+}
