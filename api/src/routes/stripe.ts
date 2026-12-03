@@ -8,6 +8,8 @@ import { formatBookingDay, formatBookingTime } from "../utils/bookingTime"
 import {
   sendBookingConfirmation,
   sendNewBookingNotification,
+  sendOrderConfirmation,
+  sendNewOrderNotification,
 } from "../lib/mailer"
 
 export const stripeRouter = Router()
@@ -42,15 +44,18 @@ stripeRouter.post("/booking-paid", async (req, res) => {
   const paymentIntent = event.data.object as Stripe.PaymentIntent
 
   // același cont Stripe ca ConstanTrader – ignorăm plățile care nu sunt ale magazinului
-  if (
-    paymentIntent.metadata.app !== "oil-shop" ||
-    paymentIntent.metadata.bookingId == null
-  ) {
+  if (paymentIntent.metadata.app !== "oil-shop") {
     res.sendStatus(200)
     return
   }
 
-  await handleBookingPaid(paymentIntent.metadata.bookingId)
+  // o plată e ori pentru o comandă din coș, ori pentru avansul unei programări
+  if (paymentIntent.metadata.orderId != null) {
+    await handleOrderPaid(paymentIntent.metadata.orderId)
+  } else if (paymentIntent.metadata.bookingId != null) {
+    await handleBookingPaid(paymentIntent.metadata.bookingId)
+  }
+
   res.sendStatus(200)
 })
 
@@ -84,5 +89,37 @@ async function handleBookingPaid(bookingId: string) {
     await sendNewBookingNotification(emailData, service)
   } catch (e) {
     console.error("Booking email failed:", e)
+  }
+}
+
+async function handleOrderPaid(orderId: string) {
+  const order = await db.order.findUnique({ where: { id: orderId } })
+  if (order == null) return
+
+  // Stripe poate trimite același eveniment de două ori
+  if (order.status === "paid") return
+
+  await db.order.update({
+    where: { id: orderId },
+    data: { status: "paid" },
+  })
+
+  const emailData = {
+    id: order.id,
+    customerName: order.customerName,
+    email: order.email,
+    totalCents: order.totalCents,
+    items: order.items as {
+      name: string
+      priceCents: number
+      quantity: number
+    }[],
+  }
+
+  try {
+    await sendOrderConfirmation(emailData)
+    await sendNewOrderNotification(emailData)
+  } catch (e) {
+    console.error("Order email failed:", e)
   }
 }

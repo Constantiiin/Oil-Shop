@@ -15,7 +15,11 @@
         <a class="nav-link" href="/team.html">Team</a>
       </nav>
     </header>
-     <div class="store-header">
+     
+
+     <section class="store-section">
+      <div class="container">
+<div class="store-header">
           <h1 class="store-title">Engine Oils</h1>
           <p class="store-subtitle">
             Manufacturer-approved oils from Castrol, BMW, Mercedes-Benz, Elf,
@@ -24,8 +28,6 @@
           </p>
         </div>
 
-     <section class="store-section">
-      <div class="container">
         <form class="store-filters" data-store-filters>
           <label class="filter-field">
             Search
@@ -80,6 +82,41 @@
           <div class="cart-total-row">
             <span class="cart-total-label">Total</span>
             <span data-cart-total></span>
+          </div>
+          <div class="cart-checkout">
+            <button
+              type="button"
+              class="btn-primary cart-checkout-button"
+              data-checkout-button
+            >
+              Checkout
+            </button>
+
+            <form class="checkout-form hidden" data-checkout-form>
+              <label class="booking-field">
+                Name
+                <input name="name" required />
+              </label>
+              <label class="booking-field">
+                Email
+                <input name="email" type="email" required />
+              </label>
+              <p class="booking-muted">
+                Demo mode – use card 4242 4242 4242 4242, any future date, any
+                CVC.
+              </p>
+              <p class="booking-error" data-checkout-error></p>
+              <div data-checkout-payment></div>
+              <button
+                type="submit"
+                class="btn-primary booking-submit"
+                data-checkout-submit
+              >
+                Continue to payment
+              </button>
+            </form>
+
+            <p class="checkout-success hidden" data-checkout-success></p>
           </div>
         </div>
       </div>

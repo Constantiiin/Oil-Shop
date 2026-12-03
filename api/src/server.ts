@@ -2,6 +2,7 @@ import express from "express"
 import cors from "cors"
 import { env } from "./config"
 import { bookingsRouter } from "./routes/bookings"
+import { ordersRouter } from "./routes/orders"
 import { stripeRouter } from "./routes/stripe"
 
 const app = express()
@@ -17,10 +18,8 @@ app.get("/", (req, res) => {
 })
 
 app.use("/bookings", bookingsRouter)
+app.use("/orders", ordersRouter)
 
 app.listen(env.PORT, () => {
   console.log(`API running on http://localhost:${env.PORT}`)
 })
-
-
-

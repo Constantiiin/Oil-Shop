@@ -145,7 +145,7 @@
     <section data-cart class="invisible">
       <!-- 31 -->
       <!-- 61 invisible la wrapper -->
-      <div data-cart-items-wrapper class="cart-items-wrapper invisible">
+       <div data-cart-items-wrapper class="cart-items-wrapper invisible">
         <div class="cart-panel">
           <!-- 45 data-cart-items -->
           <div data-cart-items class="cart-items"></div>
@@ -153,6 +153,41 @@
             <span class="cart-total-label">Total</span>
             <!-- 52 data-cart-total -->
             <span data-cart-total></span>
+          </div>
+          <div class="cart-checkout">
+            <button
+              type="button"
+              class="btn-primary cart-checkout-button"
+              data-checkout-button
+            >
+              Checkout
+            </button>
+
+            <form class="checkout-form hidden" data-checkout-form>
+              <label class="booking-field">
+                Name
+                <input name="name" required />
+              </label>
+              <label class="booking-field">
+                Email
+                <input name="email" type="email" required />
+              </label>
+              <p class="booking-muted">
+                Demo mode – use card 4242 4242 4242 4242, any future date, any
+                CVC.
+              </p>
+              <p class="booking-error" data-checkout-error></p>
+              <div data-checkout-payment></div>
+              <button
+                type="submit"
+                class="btn-primary booking-submit"
+                data-checkout-submit
+              >
+                Continue to payment
+              </button>
+            </form>
+
+            <p class="checkout-success hidden" data-checkout-success></p>
           </div>
         </div>
       </div>

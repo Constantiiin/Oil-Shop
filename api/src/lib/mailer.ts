@@ -89,6 +89,64 @@ Vehicle: ${booking.registration}`,
   })
 }
 
+
+type OrderEmailData = {
+  id: string
+  customerName: string
+  email: string
+  totalCents: number
+  items: { name: string; priceCents: number; quantity: number }[]
+}
+
+function formatPounds(cents: number) {
+  return `£${(cents / 100).toFixed(2)}`
+}
+
+// confirmarea comenzii pentru client
+export function sendOrderConfirmation(order: OrderEmailData) {
+  const lines = order.items.map(
+    (item) =>
+      `${item.quantity} × ${item.name} – ${formatPounds(item.priceCents * item.quantity)}`,
+  )
+
+  return sendEmail({
+    email: order.email,
+    subject: `Your Constantin's Oils order is confirmed – ${formatPounds(order.totalCents)}`,
+    htmlContent: `
+      <h1>Thank you for your order</h1>
+      <p>Hi ${escapeHtml(order.customerName)},</p>
+      <p>We've received your payment. Here's what you ordered:</p>
+      <ul>${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+      <p><strong>Total paid: ${formatPounds(order.totalCents)}</strong></p>
+      <p>Order reference: ${order.id.slice(0, 8).toUpperCase()}</p>
+    `,
+    textContent: `Thank you for your order
+Hi ${order.customerName},
+We've received your payment. Here's what you ordered:
+${lines.join("\n")}
+Total paid: ${formatPounds(order.totalCents)}
+Order reference: ${order.id.slice(0, 8).toUpperCase()}`,
+  })
+}
+
+// notificare pentru tine
+export function sendNewOrderNotification(order: OrderEmailData) {
+  const lines = order.items.map((item) => `${item.quantity} × ${item.name}`)
+
+  return sendEmail({
+    email: env.BOOKINGS_NOTIFY_EMAIL,
+    subject: `New order: ${formatPounds(order.totalCents)} – ${order.customerName}`,
+    htmlContent: `
+      <p>Customer: ${escapeHtml(order.customerName)} · ${escapeHtml(order.email)}</p>
+      <ul>${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+      <p><strong>Total: ${formatPounds(order.totalCents)}</strong></p>
+    `,
+    textContent: `Customer: ${order.customerName} · ${order.email}
+${lines.join("\n")}
+Total: ${formatPounds(order.totalCents)}`,
+  })
+}
+
 function sendEmail({
   email,
   ...options

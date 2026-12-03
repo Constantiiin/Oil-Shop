@@ -25,3 +25,13 @@ model Booking {
 
   @@index([startsAt])
 }
+
+model Order {
+  id           String   @id @default(uuid())
+  customerName String
+  email        String
+  items        Json
+  totalCents   Int
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+}
