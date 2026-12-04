@@ -1,0 +1,39 @@
+/*Footer*/
+@layer components {
+  .main-footer {
+    margin-top: auto;
+    padding: 2rem 1.25rem;
+    background-color: var(--footer-bg);
+  }
+
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-link {
+    color: var(--link-color);
+  }
+
+  .footer-link:hover {
+    color: var(--link-hover);
+  }
+
+  .copyright {
+    font-size: 0.875rem;
+    color: var(--link-color);
+    opacity: 0.5;
+  }
+}

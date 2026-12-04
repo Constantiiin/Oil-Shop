@@ -1,0 +1,132 @@
+/*Home*/
+@layer components {
+  .home-section {
+    padding-block: 4rem;
+  }
+
+  .home-intro {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+
+    @media (max-width: 800px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .home-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+  }
+
+  .home-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+
+    /* pe telefon: titlul, oferta, butonul și săgeata pe mijloc */
+    @media (max-width: 800px) {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  .home-heading .btn-primary {
+    width: fit-content;
+  }
+
+  .home-offer {
+    font-size: 1.125rem;
+    color: var(--accent-color);
+    font-weight: 600;
+  }
+
+  .home-text {
+    justify-self: end;
+    max-width: 39rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--muted-text);
+    text-align: justify;
+    align-self: start;
+  }
+
+  /* butonul Book Now cu săgeata lângă */
+  .scroll-down {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .scroll-down img {
+    width: 16px;
+
+    animation: bounce 1s infinite alternate;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes bounce {
+    100% {
+      translate: 0 25%;
+    }
+  }
+
+  /* galeria ca la Kyle: cele late sunt de 2 ori mai înalte */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 9rem;
+    gap: 0.5rem;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.25rem;
+  }
+
+  /* jumătatea din stânga: 1 și 2 sus, 3 (lată) jos */
+  .gallery-img:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .gallery-img:nth-child(2) {
+    grid-area: 1 / 2;
+  }
+  .gallery-img:nth-child(3) {
+    grid-area: 2 / 1 / 4 / 3;
+  }
+
+  /* jumătatea din dreapta: 4 (lată) sus, 5 și 6 jos */
+  .gallery-img:nth-child(4) {
+    grid-area: 1 / 3 / 3 / 5;
+  }
+  .gallery-img:nth-child(5) {
+    grid-area: 3 / 3;
+  }
+  .gallery-img:nth-child(6) {
+    grid-area: 3 / 4;
+  }
+
+  /* pe telefon: 2 coloane, cele late pe toată lățimea */
+  @media (max-width: 800px) {
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-img:nth-child(n) {
+      grid-area: auto;
+    }
+
+    .gallery-img.wide {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+}

@@ -2,6 +2,7 @@ import items from "./items.json"
 import { addToCart } from "./shoppingCart"
 import formatCurrency from "./util/formatCurrency"
 import addGlobalEventListener from "./util/addGlobalEventListener"
+import { watchImage } from "./util/imageSkeleton"
 
 const storeItemTemplate = document.querySelector("#store-item-template")
 const storeItemContainer = document.querySelector("[data-store-container]")
@@ -116,6 +117,7 @@ function renderStoreItem(item) {
   image.src =
     item.image ?? `${IMAGE_URL}/${item.imageColor}/${item.imageColor}`
   image.alt = `${item.category} ${item.name}`
+ watchImage(image)
 
   const price = storeItem.querySelector("[data-price]")
   price.innerText = formatCurrency(item.priceCents / 100)

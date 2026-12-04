@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login · Constantin's Oils</title>
+    <!-- aceeași linie ca în admin.html -->
+    <link rel="stylesheet" href="./styles.css" />
+       <script type="module" src="/authentication/login.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-login">
+      <form id="login-form" class="admin-login-form">
+        <h1 class="admin-card-title">Admin Login</h1>
+
+        <label class="booking-field">
+          Email
+          <input type="email" id="email" autocomplete="username" required />
+        </label>
+
+        <label class="booking-field">
+          Password
+          <input type="password" id="password" autocomplete="current-password" required />
+        </label>
+
+        <p id="error" class="booking-error"></p>
+
+        <button type="submit" class="btn-primary booking-submit">Log in</button>
+        <button type="button" id="demo-login" class="payment-cancel">
+          Log in as demo user
+        </button>
+
+        <p class="booking-muted">
+          <strong>Recruiters:</strong> use the demo account to explore the admin
+          panel (read-only).<br />
+          Email: <span id="demo-email">oil@constantin.com</span><br />
+          Password: <span id="demo-password">oiloil</span>
+        </p>
+      </form>
+    </main>
+
+    
+  </body>
+</html>

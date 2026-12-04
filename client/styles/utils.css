@@ -1,0 +1,34 @@
+@layer utils {
+  /* JavaScript-ul coșului folosește clasa asta ca să-l ascundă și să-l arate */
+  .invisible {
+    visibility: hidden;
+  }
+  .hidden {
+    display: none;
+  }
+
+  /* skeleton cât se încarcă poza */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--border-color) 25%,
+      var(--card-bg) 50%,
+      var(--border-color) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.2s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes skeleton-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}

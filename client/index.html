@@ -12,11 +12,28 @@
   </head>
   <body>
     <header class="main-header">
-      <nav class="container main-nav">
-        <a class="nav-link active" href="/index.html">Home</a>
-        <a class="nav-link" href="/store.html">Store</a>
-        <a class="nav-link" href="/team.html">Team</a>
-      </nav>
+      <div class="container header-row">
+        <a class="brand" href="/index.html" aria-label="Constantin's Oils – home">
+          <div class="logo-cube" aria-hidden="true">
+            <div class="cube">
+              <div class="side front"><img src="/images/Castrol-Barrel.jpg" alt="" /></div>
+              <div class="side back"><img src="/images/BMW-Engine.jpg" alt="" /></div>
+              <div class="side left"><img src="/images/Elf-blue.jpg" alt="" /></div>
+              <div class="side right"><img src="/images/Mercedes-Logo.jpg" alt="" /></div>
+              <div class="side top"><img src="/images/Shell.jpg" alt="" /></div>
+              <div class="side bottom"><img src="/images/LIQUI.jpg" alt="" /></div>
+            </div>
+          </div>
+          <span class="brand-name">Constantin's Oils</span>
+        </a>
+
+        <nav class="main-nav">
+          <a class="nav-link active" href="/index.html">Home</a>
+          <a class="nav-link" href="/store.html">Store</a>
+          <a class="nav-link" href="/team.html">Team</a>
+        </nav>
+         <a class="admin-link" href="/admin.html">Admin</a>
+      </div>
     </header>
     <section class="home-section">
       <div class="container">
@@ -38,36 +55,35 @@
             engine here, at fair UK prices.
           </p>
         </div>
-        <div class="gallery">
+       <div class="gallery">
           <img
             alt="gallery"
-            class="gallery-img"
+            class="gallery-img skeleton"
             src="/images/BMW-Motul.jpg"
           />
           <img
             alt="gallery"
-            class="gallery-img"
-             src="/images/Oil-Checkk.jpg"
+            class="gallery-img skeleton"
+            src="/images/Oil-Checkk.jpg"
           />
           <img
             alt="gallery"
-            class="gallery-img wide"
+            class="gallery-img wide skeleton"
             src="/images/Castrol-Barrel.jpg"
-           
           />
           <img
             alt="gallery"
-            class="gallery-img wide"
+            class="gallery-img wide skeleton"
             src="/images/Mercedes-engine-filling.jpg"
           />
           <img
             alt="gallery"
-            class="gallery-img"
+            class="gallery-img skeleton"
             src="/images/shel-castrol-magnatec.jpg"
           />
           <img
             alt="gallery"
-            class="gallery-img"
+            class="gallery-img skeleton"
             src="/images/Castrol-Ford.jpg"
           />
         </div>
@@ -75,10 +91,16 @@
     </section>
     <section class="services-section">
       <div class="container">
+        <img
+          class="section-arrow"
+          src="/images/arrow-down.svg"
+          alt=""
+          aria-hidden="true"
+        />
         <h2>Our Services</h2>
         <div class="services-gallery">
           <figure>
-            <img src="/images/services/advice.jpg" alt="Oil advice" />
+             <img class="skeleton" src="/images/services/advice.jpg" alt="Oil advice" />
             <figcaption>
               <strong>Oil Advice</strong>
               Tell us your make and model and we'll find the right oil for your
@@ -86,7 +108,7 @@
             </figcaption>
           </figure>
           <figure>
-            <img src="/images/services/engine-carbon.jpg" alt="Oil change" />
+            <img class="skeleton" src="/images/services/engine-carbon.jpg" alt="Oil change" />
              <figcaption>
               <strong>Oil Change</strong>
               Fresh oil and a new filter, matched to your manufacturer's
@@ -94,7 +116,7 @@
             </figcaption>
           </figure>
           <figure>
-            <img src="/images/services/carbon.jpg" alt="Engine carbon cleaning" />
+            <img class="skeleton" src="/images/services/carbon.jpg" alt="Engine carbon cleaning" />
              <figcaption>
               <strong>Engine Carbon Cleaning</strong>
               We remove carbon build-up before your oil change for a cleaner
@@ -102,7 +124,7 @@
             </figcaption>
           </figure>
           <figure>
-            <img src="/images/services/sale.jpg" alt="Oil sales" />
+            <img class="skeleton" src="/images/services/sale.jpg" alt="Oil sales" />
             <figcaption>
               <strong>Oil Sales</strong>
               Premium oils from Castrol, Mobil, Shell, Motul and more
@@ -249,7 +271,7 @@
      <template id="cart-item-template">
       <div data-item class="cart-item">
         <div class="cart-item-image-wrapper">
-          <img data-image alt="product" class="cart-item-image" />
+         <img data-image alt="product" class="cart-item-image skeleton" />
           <button data-remove-from-cart-button class="cart-item-remove">
             &times;
           </button>

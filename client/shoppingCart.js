@@ -5,7 +5,7 @@ import formatCurrency from "./util/formatCurrency"
 // 70
 import addGlobalEventListener from "./util/addGlobalEventListener"
 import { loadStripe } from "@stripe/stripe-js"
-
+import { watchImage } from "./util/imageSkeleton"
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001"
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
 
@@ -197,6 +197,7 @@ function renderCartItems() {
     image.src =
       item.image ?? `${IMAGE_URL}/${item.imageColor}/${item.imageColor}`
     image.alt = `${item.category} ${item.name}`
+    watchImage(image)
 
     // 46 – cantitatea apare mereu, între − și +
     const quantity = cartItem.querySelector("[data-quantity]")

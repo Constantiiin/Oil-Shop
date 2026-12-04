@@ -1,0 +1,15 @@
+/*Buttons*/
+@layer components {
+  .btn-primary {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--button-hover);
+  }
+}

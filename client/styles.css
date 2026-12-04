@@ -1,0 +1,17 @@
+/* ordinea straturilor: ce e mai jos în listă câștigă */
+@layer reset, base, theme, components, utils;
+
+/* fiecare parte a site-ului în fișierul ei, din folderul styles/
+   (în aceeași ordine ca înainte, ca să nu se schimbe nimic) */
+@import "./styles/base.css";
+@import "./styles/header.css";
+@import "./styles/store.css";
+@import "./styles/buttons.css";
+@import "./styles/cart.css";
+@import "./styles/home.css";
+@import "./styles/services.css";
+@import "./styles/booking.css";
+@import "./styles/team.css";
+@import "./styles/footer.css";
+@import "./styles/admin.css";
+@import "./styles/utils.css";

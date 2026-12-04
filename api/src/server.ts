@@ -4,6 +4,8 @@ import { env } from "./config"
 import { bookingsRouter } from "./routes/bookings"
 import { ordersRouter } from "./routes/orders"
 import { stripeRouter } from "./routes/stripe"
+import { adminRouter } from "./routes/admin"
+import { requireAdmin } from "./middleware/requireAdmin"
 
 const app = express()
 
@@ -18,6 +20,7 @@ app.get("/", (req, res) => {
 })
 
 app.use("/bookings", bookingsRouter)
+app.use("/admin", requireAdmin, adminRouter)
 app.use("/orders", ordersRouter)
 
 app.listen(env.PORT, () => {

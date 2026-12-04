@@ -9,22 +9,52 @@
   </head>
   <body>
     <header class="main-header">
-      <nav class="container main-nav">
-        <a class="nav-link" href="/index.html">Home</a>
-        <a class="nav-link active" href="/store.html">Store</a>
-        <a class="nav-link" href="/team.html">Team</a>
-      </nav>
-    </header>
-     
+      <div class="container header-row">
+        <a
+          class="brand"
+          href="/index.html"
+          aria-label="Constantin's Oils – home"
+        >
+          <div class="logo-cube" aria-hidden="true">
+            <div class="cube">
+              <div class="side front">
+                <img src="/images/Castrol-Barrel.jpg" alt="" />
+              </div>
+              <div class="side back">
+                <img src="/images/BMW-Engine.jpg" alt="" />
+              </div>
+              <div class="side left">
+                <img src="/images/Elf-blue.jpg" alt="" />
+              </div>
+              <div class="side right">
+                <img src="/images/Mercedes-Logo.jpg" alt="" />
+              </div>
+              <div class="side top"><img src="/images/Shell.jpg" alt="" /></div>
+              <div class="side bottom">
+                <img src="/images/LIQUI.jpg" alt="" />
+              </div>
+            </div>
+          </div>
+          <span class="brand-name">Constantin's Oils</span>
+        </a>
 
-     <section class="store-section">
+        <nav class="main-nav">
+          <a class="nav-link" href="/index.html">Home</a>
+          <a class="nav-link active" href="/store.html">Store</a>
+          <a class="nav-link" href="/team.html">Team</a>
+        </nav>
+        <a class="admin-link" href="/admin.html">Admin</a>
+      </div>
+    </header>
+
+    <section class="store-section">
       <div class="container">
-<div class="store-header">
+        <div class="store-header">
           <h1 class="store-title">Engine Oils</h1>
           <p class="store-subtitle">
             Manufacturer-approved oils from Castrol, BMW, Mercedes-Benz, Elf,
-            Shell and Liqui Moly. Filter by brand, viscosity or size to find
-            the right one for your engine.
+            Shell and Liqui Moly. Filter by brand, viscosity or size to find the
+            right one for your engine.
           </p>
         </div>
 
@@ -138,10 +168,10 @@
       </button>
     </section>
 
-      <template id="cart-item-template">
+    <template id="cart-item-template">
       <div data-item class="cart-item">
         <div class="cart-item-image-wrapper">
-          <img data-image alt="product" class="cart-item-image" />
+          <img data-image alt="product" class="cart-item-image skeleton" />
           <button data-remove-from-cart-button class="cart-item-remove">
             &times;
           </button>
@@ -174,7 +204,7 @@
 
     <template id="store-item-template">
       <div data-store-item class="store-item">
-        <img data-image alt="product" class="store-item-image" />
+        <img data-image alt="product" class="store-item-image skeleton" />
         <div class="store-item-footer">
           <div>
             <h3 data-category class="store-item-category"></h3>

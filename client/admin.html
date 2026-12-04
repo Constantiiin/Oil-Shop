@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Admin</title>
+    <script type="module" src="/authentication/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container header-row">
+        <a class="brand" href="/index.html" aria-label="Constantin's Oils – home">
+          <div class="logo-cube" aria-hidden="true">
+            <div class="cube">
+              <div class="side front"><img src="/images/Castrol-Barrel.jpg" alt="" /></div>
+              <div class="side back"><img src="/images/BMW-Engine.jpg" alt="" /></div>
+              <div class="side left"><img src="/images/Elf-blue.jpg" alt="" /></div>
+              <div class="side right"><img src="/images/Mercedes-Logo.jpg" alt="" /></div>
+              <div class="side top"><img src="/images/Shell.jpg" alt="" /></div>
+              <div class="side bottom"><img src="/images/LIQUI.jpg" alt="" /></div>
+            </div>
+          </div>
+          <span class="brand-name">Constantin's Oils</span>
+        </a>
+
+        <nav class="main-nav">
+          <a class="nav-link" href="/index.html">Home</a>
+          <a class="nav-link" href="/store.html">Store</a>
+          <a class="nav-link" href="/team.html">Services</a>
+        </nav>
+
+        <button type="button" class="admin-link hidden" data-logout>Log out</button>
+      </div>
+    </header>
+
+    <!-- panoul: apare doar după login -->
+    <section class="admin-dashboard hidden" data-dashboard>
+      <div class="container">
+        <h1 class="admin-title">Dashboard</h1>
+
+        <!-- chenarul 3: rezumatul lunii -->
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <span class="admin-stat-label">Bookings</span>
+            <span class="admin-stat-value" data-stat-bookings>–</span>
+          </div>
+          <div class="admin-stat">
+            <span class="admin-stat-label">Deposits</span>
+            <span class="admin-stat-value" data-stat-deposits>–</span>
+          </div>
+          <div class="admin-stat">
+            <span class="admin-stat-label">Shop sales</span>
+            <span class="admin-stat-value" data-stat-shop>–</span>
+          </div>
+          <div class="admin-stat">
+            <span class="admin-stat-label">Top seller</span>
+            <span class="admin-stat-value admin-stat-small" data-stat-top>–</span>
+          </div>
+        </div>
+
+        <!-- chenarul 1: calendarul cu programări (după calendarul lui Kyle) -->
+        <div class="admin-card">
+          <div class="admin-calendar">
+            <div class="admin-calendar-header">
+              <button type="button" class="calendar-today" data-today-btn>Today</button>
+              <div>
+                <button type="button" class="calendar-arrow" data-prev-month-btn aria-label="Previous month">&lsaquo;</button>
+                <button type="button" class="calendar-arrow" data-next-month-btn aria-label="Next month">&rsaquo;</button>
+              </div>
+              <span class="calendar-title" data-month-title></span>
+            </div>
+            <div class="admin-days" data-calendar-days></div>
+          </div>
+
+          <div class="admin-legend">
+            <span><i class="admin-dot" style="background: #f5b301"></i>Oil Change</span>
+            <span><i class="admin-dot" style="background: #1c69d4"></i>Carbon Cleaning</span>
+            <span><i class="admin-dot" style="background: #0a7d3b"></i>Oil Change + Carbon</span>
+            <span><i class="admin-dot admin-dot-done"></i>Completed</span>
+          </div>
+        </div>
+
+        <!-- chenarul 2: comenzile din magazin -->
+        <div class="admin-card">
+          <h2 class="admin-card-title">Shop orders</h2>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody data-orders></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <span class="footer-brand">Constantin's Oils</span>
+        <p class="copyright">© 2026 Constantin's Oils · Portfolio project</p>
+      </div>
+    </footer>
+
+    <!-- modalul (ca la Kyle) -->
+    <div class="admin-modal hidden" data-modal>
+      <div class="admin-overlay" data-overlay></div>
+      <div class="admin-modal-body" data-modal-body></div>
+    </div>
+
+    <!-- o zi din calendar -->
+    <template id="day-template">
+      <div class="admin-day" data-date-wrapper>
+        <div class="admin-day-header">
+          <div class="calendar-week-name" data-week-name></div>
+          <div class="calendar-day-number" data-day-number></div>
+          <button type="button" class="admin-add-btn" data-add-btn aria-label="Add booking">+</button>
+        </div>
+        <div class="admin-events" data-event-container></div>
+        <button type="button" class="admin-view-more" data-view-more-btn></button>
+      </div>
+    </template>
+
+    <!-- o programare în calendar -->
+    <template id="booking-event-template">
+      <button type="button" class="admin-event" data-event>
+        <span class="admin-dot" data-color></span>
+        <span class="admin-event-time" data-time></span>
+        <span class="admin-event-name" data-name></span>
+      </button>
+    </template>
+
+    <!-- „view more”: toate programările dintr-o zi -->
+    <template id="view-all-template">
+      <div class="admin-modal-title" data-title></div>
+      <div class="admin-modal-list" data-list></div>
+    </template>
+
+    <!-- detaliile unei programări -->
+    <template id="booking-details-template">
+      <div class="admin-modal-title">
+        <div data-title></div>
+        <small data-date></small>
+      </div>
+      <dl class="admin-details">
+        <dt>Customer</dt><dd data-customer></dd>
+        <dt>Phone</dt><dd data-phone></dd>
+        <dt>Email</dt><dd data-email></dd>
+        <dt>Registration</dt><dd data-registration></dd>
+        <dt>Deposit</dt><dd data-deposit></dd>
+        <dt>Status</dt><dd data-status></dd>
+      </dl>
+      <p class="booking-error" data-modal-error></p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn-primary" data-complete-btn>Mark completed</button>
+        <button type="button" class="admin-cancel-btn" data-cancel-btn>Cancel booking</button>
+      </div>
+    </template>
+
+    <!-- programare adăugată de mine (la telefon) -->
+    <template id="add-booking-template">
+      <div class="admin-modal-title">
+        <div>Phone booking</div>
+        <small data-date></small>
+      </div>
+      <form class="admin-add-form" data-add-form>
+        <div class="admin-service-choices" data-service-choices></div>
+        <div class="slots-list" data-slot-choices></div>
+        <label class="booking-field">
+          Name
+          <input name="name" required />
+        </label>
+        <label class="booking-field">
+          Phone
+          <input name="phone" type="tel" required />
+        </label>
+        <label class="booking-field">
+          Registration
+          <input name="registration" required />
+        </label>
+        <label class="booking-field">
+          Email (optional)
+          <input name="email" type="email" />
+        </label>
+        <p class="booking-error" data-add-error></p>
+        <button type="submit" class="btn-primary booking-submit" disabled>
+          Add booking
+        </button>
+      </form>
+    </template>
+
+    <!-- un rând din tabelul de comenzi -->
+     <!-- un rând din tabelul de comenzi (pe telefon devine card) -->
+    <template id="order-row-template">
+      <tr data-order>
+        <td data-label="Date" data-date></td>
+        <td data-label="Customer">
+          <div data-customer></div>
+          <small data-email></small>
+        </td>
+        <td data-label="Items" data-items></td>
+        <td data-label="Total" data-total></td>
+        <td data-label="Status"><span class="admin-badge" data-status></span></td>
+        <td>
+          <div class="admin-order-actions">
+            <button type="button" class="slot-button" data-collected-btn>Collected</button>
+            <button type="button" class="admin-refund-btn" data-refund-btn>Refund</button>
+          </div>
+          <small class="booking-error" data-order-error></small>
+        </td>
+      </tr>
+    </template>
+  </body>
+</html>
