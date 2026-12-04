@@ -58,7 +58,7 @@ function computeFreeSlots(date: string, hours: number, bookings: Booking[]) {
   return slots
 }
 
-async function getFreeSlots(date: string, hours: number) {
+export async function getFreeSlots(date: string, hours: number) {
   const dayStart = toBookingDate(date, "00:00")
   const bookings = await getActiveBookings(dayStart, addHours(dayStart, 24))
   return computeFreeSlots(date, hours, bookings)

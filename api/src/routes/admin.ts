@@ -117,7 +117,7 @@ router.patch(
   "/bookings/:id/complete",
   safe(async (req, res) => {
     const booking = await prisma.booking.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
     })
     if (booking == null || !ACTIVE_STATUSES.includes(booking.status)) {
       res.status(400).json({ error: "This booking can't be completed" })
@@ -137,7 +137,7 @@ router.post(
   "/bookings/:id/cancel",
   safe(async (req, res) => {
     const booking = await prisma.booking.findUnique({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
     })
     if (booking == null || !ACTIVE_STATUSES.includes(booking.status)) {
       res.status(400).json({ error: "This booking can't be cancelled" })
@@ -192,7 +192,9 @@ router.get(
 router.patch(
   "/orders/:id/collected",
   safe(async (req, res) => {
-    const order = await prisma.order.findUnique({ where: { id: req.params.id } })
+    const order = await prisma.order.findUnique({
+      where: { id: String(req.params.id) },
+    })
     if (order == null || order.status !== "paid") {
       res.status(400).json({ error: "Only paid orders can be collected" })
       return
@@ -210,7 +212,9 @@ router.patch(
 router.post(
   "/orders/:id/refund",
   safe(async (req, res) => {
-    const order = await prisma.order.findUnique({ where: { id: req.params.id } })
+    const order = await prisma.order.findUnique({
+      where: { id: String(req.params.id) },
+    })
     if (order == null || !["paid", "collected"].includes(order.status)) {
       res.status(400).json({ error: "This order can't be refunded" })
       return
@@ -222,7 +226,9 @@ router.post(
     })
     const paymentIntent = result.data[0]
     if (paymentIntent == null) {
-      res.status(404).json({ error: "Payment not found in Stripe, try again in a minute" })
+      res
+        .status(404)
+        .json({ error: "Payment not found in Stripe, try again in a minute" })
       return
     }
 
