@@ -113,7 +113,11 @@
     <!-- modalul (ca la Kyle) -->
     <div class="admin-modal hidden" data-modal>
       <div class="admin-overlay" data-overlay></div>
-      <div class="admin-modal-body" data-modal-body></div>
+      <div class="admin-modal-body">
+        <!-- X-ul din colț: stă în afara cutiei pe care o golește JS-ul -->
+        <button type="button" class="admin-modal-close" data-modal-close aria-label="Close">&times;</button>
+        <div data-modal-body></div>
+      </div>
     </div>
 
     <!-- o zi din calendar -->

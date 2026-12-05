@@ -42,6 +42,7 @@ const addBookingTemplate = document.querySelector("#add-booking-template")
 const modal = document.querySelector("[data-modal]")
 const modalBody = document.querySelector("[data-modal-body]")
 const overlay = document.querySelector("[data-overlay]")
+const modalCloseButton = document.querySelector("[data-modal-close]")
 
 // comenzile
 const ordersBody = document.querySelector("[data-orders]")
@@ -163,7 +164,18 @@ function renderCalendar(days) {
 
     const key = format(day, "yyyy-MM-dd")
     const dayBookings = bookings.filter((b) => dayKey(b.startsAt) === key)
-
+    // click pe zi: lista cu toate programările din ziua aia
+    if (dayBookings.length > 0) {
+      wrapper.classList.add("has-bookings")
+      wrapper.addEventListener("click", (e) => {
+        // „+”, o programare sau „+2 more” au deja acțiunea lor
+        if (
+          e.target.closest("[data-add-btn], [data-event], [data-view-more-btn]")
+        )
+          return
+        openDayModal(day, dayBookings)
+      })
+    }
     const eventContainer = dayElement.querySelector("[data-event-container]")
     dayBookings
       .slice(0, MAX_EVENTS_PER_DAY)
@@ -542,6 +554,7 @@ document
   })
 
 overlay.addEventListener("click", closeModal)
+modalCloseButton.addEventListener("click", closeModal)
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal()
 })

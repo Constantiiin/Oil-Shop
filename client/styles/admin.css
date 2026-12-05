@@ -271,12 +271,17 @@
     display: grid;
     place-items: center;
     padding: 1rem;
+    transition: display 1s allow-discrete;
   }
 
   .admin-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 0.5);
+    background-color: rgb(0 0 0 / 0.5);
+    translate: 0 0;
+    transition:
+      background-color 1s ease-in-out,
+      translate 1s ease-in-out;
   }
 
   .admin-modal-body {
@@ -289,10 +294,40 @@
     border-radius: 0.5rem;
     background: var(--card-bg);
     color: var(--text-color);
+    text-align: center;
+    scale: 1;
+    translate: 0 0;
+    transition:
+      scale 1s ease-in-out,
+      translate 1s ease-in-out;
+  }
+  /* închis: cutia și fundalul alunecă în jos, afară din ecran */
+  .admin-modal.hidden .admin-modal-body,
+  .admin-modal.hidden .admin-overlay {
+    translate: 0 100vh;
+  }
+  /* deschis: cutia crește din 0, fundalul apare din transparent */
+  @starting-style {
+    .admin-modal:not(.hidden) .admin-modal-body {
+      scale: 0;
+    }
+
+    .admin-modal:not(.hidden) .admin-overlay {
+      background-color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .admin-modal,
+    .admin-overlay,
+    .admin-modal-body {
+      transition: none;
+    }
   }
 
   .admin-modal-title {
     margin-bottom: 1rem;
+    padding-inline: 2rem;
     font-size: 1.25rem;
     font-weight: 700;
   }
@@ -304,6 +339,28 @@
     color: var(--muted-text);
   }
 
+  /* X-ul din colțul dreapta sus */
+  .admin-modal-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted-text);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .admin-modal-close:hover {
+    background: var(--bg-color);
+    color: var(--text-color);
+  }
+
   .admin-modal-list {
     display: flex;
     flex-direction: column;
@@ -311,6 +368,7 @@
   }
 
   .admin-modal-list .admin-event {
+    justify-content: center;
     padding: 0.4rem;
     font-size: 0.875rem;
   }
@@ -323,7 +381,9 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.4rem 1rem;
-    margin: 0 0 1rem;
+    width: fit-content;
+    margin: 0 auto 1rem;
+    text-align: left;
     font-size: 0.875rem;
   }
 
@@ -338,6 +398,7 @@
 
   .admin-modal-actions {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
@@ -385,6 +446,7 @@
 
   /* formularul de programare la telefon */
   .admin-add-form {
+    text-align: left;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -484,6 +546,26 @@
 
     .admin-order-actions button {
       flex: 1;
+    }
+  }
+  /* zilele cu programări: se pot apăsa ca să vezi lista */
+  .admin-day.has-bookings {
+    cursor: pointer;
+  }
+
+  .admin-day.has-bookings:hover {
+    background: var(--bg-color);
+  }
+
+  @media (max-width: 700px) {
+    /* pe telefon bulinele nu se mai apasă separat: click pe zi = lista */
+    .admin-day .admin-event {
+      pointer-events: none;
+    }
+
+    /* în lista din fereastră, numele se văd și pe telefon */
+    .admin-modal-list .admin-event-name {
+      display: inline;
     }
   }
 }
