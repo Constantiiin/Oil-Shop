@@ -196,6 +196,18 @@
           <p class="copyright">© 2026 Constantin's Oils · Portfolio project</p>
       </div>
     </footer>
+    <!-- confirmarea avansului, când apasă Book now -->
+    <div class="booking-modal hidden" data-deposit-modal>
+      <div class="booking-modal-overlay" data-deposit-cancel></div>
+      <div class="booking-modal-body" role="dialog" aria-modal="true" aria-labelledby="deposit-modal-title">
+        <h3 id="deposit-modal-title">Non-refundable deposit</h3>
+        <p data-deposit-modal-text></p>
+        <div class="booking-modal-actions">
+          <button type="button" class="payment-cancel" data-deposit-cancel>No, go back</button>
+          <button type="button" class="btn-primary" data-deposit-confirm>Yes, I agree</button>
+        </div>
+      </div>
+    </div>
     <!-- 76 -->
     <section data-cart class="invisible">
       <!-- 31 -->

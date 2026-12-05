@@ -136,6 +136,7 @@ const checkoutSchema = z.object({
   phone: z.string().trim().min(5),
   registration: z.string().trim().min(2),
   marketingConsent: z.boolean().default(false),
+  acceptedDepositTerms: z.literal(true),
 })
 
 // creează programarea „pending” și plata avansului

@@ -18,6 +18,7 @@ import { OIL_SERVICES, OPENING_HOURS } from "./services.js"
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001"
 const MY_BOOKINGS_KEY = "OIL_SHOP-bookings"
 const DETAILS_KEY = "OIL_SHOP-details"
+const LOADING_DOTS = `<span class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>`
 
 const bookingSection = document.querySelector("[data-booking]")
 const serviceContainer = document.querySelector("[data-service-options]")
@@ -33,6 +34,7 @@ const sidePrice = document.querySelector("[data-side-price]")
 const slotsContainer = document.querySelector("[data-slots]")
 const findForm = document.querySelector("[data-find-booking]")
 const findMessage = document.querySelector("[data-find-message]")
+const depositModal = document.querySelector("[data-deposit-modal]")
 let findTimeout
 
 // cheia PUBLICĂ (pk_test) – ca stripePromise din ConstanTrader
@@ -124,6 +126,36 @@ async function loadSlots() {
   renderSlots()
 }
 
+/* ---------- Avansul nereturnabil ---------- */
+
+// modalul cu avansul: true dacă apasă „Yes”, false dacă renunță
+function confirmDeposit(service) {
+  depositModal.querySelector("[data-deposit-modal-text]").innerText =
+    `Do you agree to pay a non-refundable £${service.deposit} deposit for ${service.name}? ` +
+    `If you change your mind or miss your appointment, the deposit won't be refunded. ` +
+    `By clicking Yes, you accept these terms.`
+  depositModal.classList.remove("hidden")
+  depositModal.querySelector("[data-deposit-confirm]").focus()
+
+  return new Promise((resolve) => {
+    function close(result) {
+      depositModal.classList.add("hidden")
+      depositModal.removeEventListener("click", onClick)
+      document.removeEventListener("keydown", onKey)
+      resolve(result)
+    }
+    function onClick(e) {
+      if (e.target.closest("[data-deposit-confirm]")) close(true)
+      else if (e.target.closest("[data-deposit-cancel]")) close(false)
+    }
+    function onKey(e) {
+      if (e.key === "Escape") close(false)
+    }
+    depositModal.addEventListener("click", onClick)
+    document.addEventListener("keydown", onKey)
+  })
+}
+
 /* ---------- Cardurile cu servicii ---------- */
 
 function renderServices() {
@@ -133,11 +165,12 @@ function renderServices() {
 
     card.querySelector("[data-dot]").style.backgroundColor = service.color
     card.querySelector("[data-name]").innerText = service.name
-    card.querySelector("[data-duration]").innerText = `approx. ${service.hours}h`
+    card.querySelector("[data-duration]").innerText =
+      `approx. ${service.hours}h`
     card.querySelector("[data-price]").innerText = `£${service.price}`
     const depositElement = card.querySelector("[data-deposit]")
     if (depositElement != null) {
-      depositElement.innerText = `£${service.deposit} deposit to book`
+      depositElement.innerText = `£${service.deposit} deposit to book (non-refundable)`
     }
 
     const list = card.querySelector("[data-includes]")
@@ -152,18 +185,24 @@ function renderServices() {
       card.style.borderColor = service.color
     }
 
-    card.querySelector("[data-book-button]").addEventListener("click", () => {
-      selectedService = service
-      selectedDate = undefined
-      selectedTime = undefined
-      monthAvailability = {}
-      bookingPanel.classList.remove("hidden")
-      renderServices()
-      renderCalendar()
-      renderSlots()
-      loadMonthAvailability()
-      bookingPanel.scrollIntoView({ behavior: "smooth", block: "start" })
-    })
+    card
+      .querySelector("[data-book-button]")
+      .addEventListener("click", async () => {
+        // întâi acceptă avansul, abia apoi alege ziua și ora
+        const accepted = await confirmDeposit(service)
+        if (!accepted) return
+
+        selectedService = service
+        selectedDate = undefined
+        selectedTime = undefined
+        monthAvailability = {}
+        bookingPanel.classList.remove("hidden")
+        renderServices()
+        renderCalendar()
+        renderSlots()
+        loadMonthAvailability()
+        bookingPanel.scrollIntoView({ behavior: "smooth", block: "start" })
+      })
 
     serviceContainer.append(card)
   })
@@ -246,7 +285,7 @@ function renderCalendar() {
 
 function renderSlots() {
   sideTitle.innerText = selectedService.name
-  sidePrice.innerText = `£${selectedService.price} · £${selectedService.deposit} deposit today`
+  sidePrice.innerText = `£${selectedService.price} · £${selectedService.deposit} non-refundable deposit today`
   slotsContainer.innerHTML = ""
 
   if (selectedDate == null) {
@@ -255,7 +294,7 @@ function renderSlots() {
   }
 
   if (isLoadingSlots) {
-    slotsContainer.innerHTML = `<p class="booking-muted">Loading times…</p>`
+    slotsContainer.innerHTML = `<p class="booking-muted">Loading times${LOADING_DOTS}</p>`
     return
   }
 
@@ -311,7 +350,7 @@ function renderBookingForm() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault()
     submitButton.disabled = true
-    submitButton.innerText = "Please wait…"
+     submitButton.innerHTML = `Please wait${LOADING_DOTS}`
 
     const data = new FormData(form)
     const details = {
@@ -320,6 +359,8 @@ function renderBookingForm() {
       phone: data.get("phone"),
       registration: data.get("registration"),
       marketingConsent: data.get("marketingConsent") === "on",
+      // a acceptat în modal că avansul nu se returnează
+      acceptedDepositTerms: true,
     }
     const date = format(selectedDate, "yyyy-MM-dd")
     const startTime = selectedTime
@@ -392,7 +433,7 @@ async function renderPayment(clientSecret, booking) {
 
   slotsContainer.innerHTML = `
     <p class="slots-chosen">${format(selectedDate, "EEE d MMM")} at ${booking.startTime}</p>
-    <p class="booking-muted">£${selectedService.deposit} today, £${selectedService.price - selectedService.deposit} on the day. Free cancellation up to 24 hours before.</p>
+    <p class="booking-muted">£${selectedService.deposit} non-refundable deposit today, £${selectedService.price - selectedService.deposit} on the day.</p>
   `
   slotsContainer.append(form)
 
@@ -450,7 +491,7 @@ function renderConfirmation(booking) {
       <p><strong>${selectedService.name}</strong></p>
       <p>${format(selectedDate, "EEEE d MMMM")} at ${booking.startTime}</p>
       <p>Vehicle: ${booking.registration.toUpperCase()}</p>
-      <p>Deposit paid: £${selectedService.deposit} · Due on the day: £${due}</p>
+      <p>Deposit paid: £${selectedService.deposit} (non-refundable) · Due on the day: £${due}</p>
       <p class="booking-muted">Check your email for your booking details.</p>
       <button type="button" class="btn-primary" data-book-another>Book another</button>
     </div>
@@ -474,7 +515,7 @@ function setupFindBooking() {
     e.preventDefault()
     if (findButton.disabled) return
     findButton.disabled = true
-    findButton.innerText = "Finding…"
+     findButton.innerHTML = `Finding${LOADING_DOTS}`
 
     try {
       const res = await fetch(`${API_URL}/bookings/find`, {

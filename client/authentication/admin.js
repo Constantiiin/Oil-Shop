@@ -21,6 +21,7 @@ import { auth } from "./firebase"
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001"
 const MAX_EVENTS_PER_DAY = 3
+const LOADING_DOTS = `<span class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>`
 // programările care se mai pot termina sau anula
 // („confirmed” = adăugată de mine la telefon, „paid” = avans plătit online)
 const ACTIVE_STATUSES = ["confirmed", "paid"]
@@ -118,7 +119,7 @@ async function loadMonth() {
   const to = `${format(addDays(days.at(-1), 1), "yyyy-MM-dd")}T00:00:00Z`
 
   // loading
-  monthTitle.innerText = `${title} · Loading…`
+  monthTitle.innerHTML = `${title} · Loading${LOADING_DOTS}`
   try {
     // fetched
     bookings = await api(`/bookings?from=${from}&to=${to}`)
@@ -234,7 +235,7 @@ function openBookingModal(booking) {
   content.querySelector("[data-registration]").innerText = booking.registration
   content.querySelector("[data-deposit]").innerText =
     booking.deposit > 0
-      ? `${formatCurrency(booking.deposit)} paid`
+      ? `${formatCurrency(booking.deposit)} paid · non-refundable (accepted by customer)`
       : "None (phone booking)"
   content.querySelector("[data-status]").innerText = booking.status
 
@@ -328,7 +329,7 @@ function openAddBookingModal(day) {
   async function loadFreeTimes() {
     selectedTime = undefined
     submitButton.disabled = true
-    slotChoices.innerHTML = `<p class="booking-muted">Loading times…</p>`
+    slotChoices.innerHTML = `<p class="booking-muted">Loading times${LOADING_DOTS}</p>`
     const serviceId = form.elements.serviceId.value
 
     try {
@@ -402,7 +403,7 @@ function openAddBookingModal(day) {
 
 async function loadOrders() {
   // loading
-  ordersBody.innerHTML = `<tr><td colspan="6">Loading orders…</td></tr>`
+  ordersBody.innerHTML = `<tr><td colspan="6">Loading orders${LOADING_DOTS}</td></tr>`
   try {
     // fetched
     renderOrders(await api("/orders"))
@@ -527,14 +528,18 @@ document.querySelector("[data-today-btn]").addEventListener("click", () => {
   selectedMonth = new Date()
   loadMonth()
 })
-document.querySelector("[data-prev-month-btn]").addEventListener("click", () => {
-  selectedMonth = subMonths(selectedMonth, 1)
-  loadMonth()
-})
-document.querySelector("[data-next-month-btn]").addEventListener("click", () => {
-  selectedMonth = addMonths(selectedMonth, 1)
-  loadMonth()
-})
+document
+  .querySelector("[data-prev-month-btn]")
+  .addEventListener("click", () => {
+    selectedMonth = subMonths(selectedMonth, 1)
+    loadMonth()
+  })
+document
+  .querySelector("[data-next-month-btn]")
+  .addEventListener("click", () => {
+    selectedMonth = addMonths(selectedMonth, 1)
+    loadMonth()
+  })
 
 overlay.addEventListener("click", closeModal)
 document.addEventListener("keydown", (e) => {

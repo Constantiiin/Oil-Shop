@@ -87,9 +87,11 @@
   .service-option-name {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     font-weight: 600;
     color: var(--text-color);
+    text-align: center;
   }
 
   .service-dot {
@@ -426,5 +428,113 @@
     border-radius: 0.5rem;
     text-align: center;
     color: var(--text-color);
+  }
+
+  /* modalul cu avansul nereturnabil (apare la Book now) */
+  .booking-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+
+    /* rămâne vizibil cât timp se termină animația de închidere */
+    transition: display 1s allow-discrete;
+  }
+
+  .booking-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(204, 3, 3, 0.5);
+    /* background-color: rgb(0 0 0 / 0.5); */
+    translate: 0 0;
+    transition:
+      background-color 1s ease-in-out,
+      translate 1s ease-in-out;
+  }
+
+  .booking-modal-body {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--card-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    text-align: center;
+    scale: 1;
+    translate: 0 0;
+    transition:
+      scale 1s ease-in-out,
+      translate 1s ease-in-out;
+  }
+
+  /* închis: cutia și fundalul alunecă în jos, afară din ecran */
+  .booking-modal.hidden .booking-modal-body,
+  .booking-modal.hidden .booking-modal-overlay {
+    translate: 0 100vh;
+  }
+
+  /* deschis: de unde pornește animația (cutia crește din 0, fundalul din transparent) */
+  @starting-style {
+    .booking-modal:not(.hidden) .booking-modal-body {
+      scale: 0;
+    }
+
+    .booking-modal:not(.hidden) .booking-modal-overlay {
+      background-color: transparent;
+    }
+  }
+
+  /* fără animații pentru cine le-a oprit din setările sistemului */
+  @media (prefers-reduced-motion: reduce) {
+    .booking-modal,
+    .booking-modal-overlay,
+    .booking-modal-body {
+      transition: none;
+    }
+  }
+
+  .booking-modal-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .booking-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .booking-modal-actions button {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    color: var(--remove-text);
+    font-weight: 600;
+  }
+
+  /* Yes, I agree: verde */
+  .booking-modal-actions [data-deposit-confirm] {
+    background: var(--success-bg);
+  }
+
+  .booking-modal-actions [data-deposit-confirm]:hover {
+    background: var(--success-hover);
+  }
+
+  /* No, go back: roșu */
+  .booking-modal-actions [data-deposit-cancel] {
+    background: var(--danger-bg);
+  }
+
+  .booking-modal-actions [data-deposit-cancel]:hover {
+    background: var(--danger-hover);
   }
 }

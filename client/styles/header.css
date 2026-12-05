@@ -1,6 +1,9 @@
 /*Header*/
 @layer components {
   .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: var(--nav-bg);
   }
 
@@ -32,7 +35,7 @@
     border-bottom-color: var(--accent-color);
   }
 
-   /* butonul Admin, în dreapta, opus logo-ului */
+  /* butonul Admin, în dreapta, opus logo-ului */
   .admin-link {
     justify-self: end;
     padding: 0.4rem 1rem;
@@ -103,7 +106,7 @@
     height: var(--size);
     position: absolute;
     overflow: hidden;
-     border: 1px solid rgb(255 255 255 / 0.3);
+    border: 1px solid rgb(255 255 255 / 0.3);
     transform: rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0))
       translateZ(calc(var(--size) / 2));
   }
@@ -138,7 +141,7 @@
     --rotate-y: -180deg;
   }
 
-   @keyframes spin {
+  @keyframes spin {
     0% {
       transform: rotateX(-15deg) rotateY(0);
     }

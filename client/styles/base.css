@@ -53,6 +53,10 @@
     --badge-text: #572626;
     --remove-bg: #000000;
     --remove-text: #ffffff;
+      --success-bg: #15803d;
+    --success-hover: #166534;
+    --danger-bg: #b91c1c;
+    --danger-hover: #991b1b;
   }
 }
 
