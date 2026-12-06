@@ -70,6 +70,18 @@
     background: var(--bg-color);
     color: var(--text-color);
   }
+
+  /* linkurile cu # (ex: „Book now” de sus) alunecă lin până la secțiune */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* cine a cerut mai puțină mișcare în sistem primește săritura normală */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 /*Layout*/

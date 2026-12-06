@@ -71,6 +71,18 @@
   .admin-stat-small {
     font-size: 1rem;
   }
+  /* scheletul din chenarele de sus, cât se încarcă */
+  .admin-stat-value.skeleton {
+    display: block;
+    width: 6rem;
+    height: 2.1rem;
+    border-radius: 0.25rem;
+  }
+
+  .admin-stat-small.skeleton {
+    width: 9rem;
+    height: 1.5rem;
+  }
 
   /* chenarele */
   .admin-card {

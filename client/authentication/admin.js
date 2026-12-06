@@ -53,7 +53,7 @@ const statBookings = document.querySelector("[data-stat-bookings]")
 const statDeposits = document.querySelector("[data-stat-deposits]")
 const statShop = document.querySelector("[data-stat-shop]")
 const statTop = document.querySelector("[data-stat-top]")
-
+const statElements = [statBookings, statDeposits, statShop, statTop]
 let selectedMonth = new Date()
 let bookings = []
 
@@ -113,6 +113,7 @@ function getCalendarDays() {
 }
 
 async function loadMonth() {
+  loadStats() // pornește în paralel cu calendarul
   const days = getCalendarDays()
   const title = format(selectedMonth, "MMMM yyyy")
 
@@ -132,7 +133,6 @@ async function loadMonth() {
     monthTitle.innerText = `${title} · Could not load bookings`
   }
   renderCalendar(days)
-  loadStats()
 }
 
 function renderCalendar(days) {
@@ -505,7 +505,14 @@ function renderOrders(orders) {
 /* ---------- Rezumatul lunii ---------- */
 
 async function loadStats() {
+  // loading: schelet animat în loc de „–”
+  statElements.forEach((element) => {
+    element.innerText = ""
+    element.classList.add("skeleton")
+  })
+
   try {
+    // fetched
     const stats = await api(
       `/stats?year=${selectedMonth.getFullYear()}&month=${selectedMonth.getMonth() + 1}`,
     )
@@ -516,7 +523,12 @@ async function loadStats() {
       ? `${stats.topSeller.name} (${stats.topSeller.quantity})`
       : "–"
   } catch (error) {
+    // error
     console.error(error)
+    statElements.forEach((element) => (element.innerText = "–"))
+  } finally {
+    // oricum s-ar termina, scoatem scheletul
+    statElements.forEach((element) => element.classList.remove("skeleton"))
   }
 }
 
