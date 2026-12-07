@@ -52,6 +52,13 @@
     color: var(--muted-text);
     text-align: justify;
     align-self: start;
+
+    /* pe telefon rândurile sunt scurte și justify lasă goluri mari între cuvinte */
+    @media (max-width: 800px) {
+      text-align: center;
+      text-wrap: pretty;
+      
+    }
   }
 
   /* butonul Book Now cu săgeata lângă */
