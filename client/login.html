@@ -6,7 +6,7 @@
     <title>Admin Login · Constantin's Oils</title>
     <!-- aceeași linie ca în admin.html -->
     <link rel="stylesheet" href="./styles.css" />
-       <script type="module" src="/authentication/login.js" defer></script>
+    <script type="module" src="/authentication/login.js" defer></script>
   </head>
   <body>
     <main class="admin-login">
@@ -20,7 +20,12 @@
 
         <label class="booking-field">
           Password
-          <input type="password" id="password" autocomplete="current-password" required />
+          <input
+            type="password"
+            id="password"
+            autocomplete="current-password"
+            required
+          />
         </label>
 
         <p id="error" class="booking-error"></p>
@@ -37,8 +42,7 @@
           Password: <span id="demo-password">oiloil</span>
         </p>
       </form>
+      <a class="login-back" href="/index.html">← Back to the shop</a>
     </main>
-
-    
   </body>
 </html>

@@ -18,6 +18,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth"
 import formatCurrency from "../util/formatCurrency"
 import { OIL_SERVICES } from "../services"
 import { auth } from "./firebase"
+import "../util/footerYear"
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001"
 const MAX_EVENTS_PER_DAY = 3
