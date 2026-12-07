@@ -1,4 +1,3 @@
-/*Buttons*/
 @layer components {
   .btn-primary {
     display: inline-block;
@@ -7,9 +6,16 @@
     background-color: var(--button-bg);
     color: var(--button-text);
     white-space: nowrap;
+    /* trecere lină la hover */
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s;
   }
 
-  .btn-primary:hover {
+  /* hover cu mouse-ul sau focus cu tastatura: mai închis și cu umbră în spate */
+  .btn-primary:not(:disabled):hover,
+  .btn-primary:not(:disabled):focus-visible {
     background-color: var(--button-hover);
+    box-shadow: 0 0 9px 0 color-mix(in hsl, var(--button-hover), black 25%);
   }
 }
